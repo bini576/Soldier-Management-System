@@ -1,0 +1,8 @@
+*.exe
+*.o
+*.out
+soldier_management
+*.dat
+.vscode/
+.DS_Store
+Thumbs.db

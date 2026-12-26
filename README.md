@@ -55,11 +55,10 @@ Rather than relying on heavyweight database engines, the project demonstrates co
   └───────────────┘      └───────────────┘      └───────────────┘
 ```
 
-| Component | Underlying Data Structure | Time Complexity (Search) | Time Complexity (Insert) | Time Complexity (Delete) |
+| Component | Underlying Data Structure | Time Complexity (Search) | Time Complexity (Append) | Time Complexity (Delete) |
 |:---|:---|:---:|:---:|:---:|
-| **Personnel Registry** | Doubly/Singly Linked List | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | $\mathcal{O}(n)$ |
-| **Sorted Hierarchy** | In-Memory MergeSort / QuickSort | $\mathcal{O}(n \log n)$ | — | — |
-| **ID Lookup Index** | Direct ID Pointer Array / Hash Buckets | $\mathcal{O}(1)$ | $\mathcal{O}(1)$ | $\mathcal{O}(1)$ |
+| **Personnel Registry** | Doubly Linked List (`start` / `last` pointers) | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | $\mathcal{O}(n)$ |
+| **Sorting** | Comparison Sort (`std::sort` / list swap) | — | — | — |
 
 ### Why Linked Structures?
 1. **Dynamic Scaling:** Military units expand and contract continuously; linked nodes avoid the expensive array re-allocations required by static vectors.
@@ -82,11 +81,15 @@ cd Soldier-Management-System
 ### 2. Compile via GCC / Clang
 ```bash
 # On Linux / macOS
-g++ -std=c++17 -Wall -Wextra -O2 src/*.cpp -o soldier_management
+g++ -std=c++17 -Wall -Wextra -O2 "soldier management system.cpp" -o soldier_management
 
 # On Windows (PowerShell with MinGW / GCC)
-g++ -std=c++17 -Wall -Wextra -O2 src/*.cpp -o soldier_management.exe
+g++ -std=c++17 -Wall -Wextra -O2 "soldier management system.cpp" -o soldier_management.exe
 ```
+
+**Live Interactive Browser Simulation:** [bini576.github.io/Soldier-Management-System/demo/](https://bini576.github.io/Soldier-Management-System/demo/)
+
+![Soldier Management System Demo](docs/images/demo.png)
 
 ---
 
